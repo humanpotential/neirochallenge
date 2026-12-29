@@ -11,16 +11,18 @@
   var last = '';
   function tw() { var w = window.Telegram && Telegram.WebApp; return w && w.initData ? w : null; }
   function send(ev) {
-    var w = tw(); if (!w) return;
+    var w = tw(), tid = ''; try { tid = localStorage.getItem('nc_tid') || ''; } catch (e) {}
+    if (!w && !tid) return;   // вне Телеграма считаем только тех, кто поставил иконку через кнопку в Телеграме
+    var where = w ? 'Телеграм' : ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'Иконка на телефоне' : 'Браузер');
     var p = {}; try { p = JSON.parse(localStorage.getItem('nc_goals_v2')) || {}; } catch (e) {}
     var done = Object.keys(p.done || {}).filter(function (k) { return p.done[k]; }).map(Number);
     var weeks = Object.keys(p.weeksDone || {}).filter(function (k) { return p.weeksDone[k]; }).map(Number);
     var day = 1; while (done.indexOf(day) >= 0 && day <= 28) day++;
     var rem = ''; try { rem = localStorage.getItem('nc_remind') || ''; } catch (e) {}
-    var u = (w.initDataUnsafe && w.initDataUnsafe.user) || {};
+    var u = (w && w.initDataUnsafe && w.initDataUnsafe.user) || {};
     var body = JSON.stringify({
-      initData: w.initData, event: ev,
-      id: u.id || '', name: [u.first_name, u.last_name].filter(Boolean).join(' '), user: u.username || '',
+      initData: w ? w.initData : '', event: ev, where: where,
+      id: u.id || tid, name: [u.first_name, u.last_name].filter(Boolean).join(' '), user: u.username || '',
       day: day > 28 ? 'все 28' : day, done: done.length, weeks: weeks.length,
       remind: rem === '1' ? 'да' : rem === 'asked' ? 'нажал, не подтвердил' : 'нет'
     });
