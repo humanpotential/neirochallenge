@@ -62,8 +62,10 @@
   function locked() { return PAY_ON && st.ready && !st.paid && !stage().open; }
   function payUrl(price) { return LINKS[price] + '?client_reference_id=' + uid(); }
   function go(price) {
-    var u = payUrl(price), w = window.Telegram && Telegram.WebApp;
-    if (tw() && w.openLink) w.openLink(u); else location.href = u;
+    // запоминаем, кто и сколько платит: после оплаты Stripe вернёт на goalsopen, а там этот человек откроется
+    ls('nc_paying', JSON.stringify({ id: uid(), price: price, t: Date.now() }));
+    if (tw()) ls('nc_tg', uid());
+    location.href = payUrl(price);   // и в Телеграме, и в браузере — в этом же окне
   }
   function left(ms) {
     ms = Math.max(0, ms); var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
@@ -108,7 +110,7 @@
     el.innerHTML = '<div class="in"><button class="x" data-a="close">×</button><h3>Пробные сутки закончились</h3>' +
       '<p>Твой прогресс сохранён. Чтобы продолжить и открыть все 28 дней челленджа, оплати доступ. Оплата один раз, доступ навсегда.</p>' +
       '<div class="pr"><b>' + g.price + ' €</b>' + (offer ? '<s>39 €</s><small>Только сегодня. Предложение закончится через ' + left(g.ends - now()) + '</small>' : '') + '</div>' +
-      '<button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button><span class="lk" data-a="restore">Оплата уже была? Восстановить доступ</span></div>';
+      '<button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button><span class="lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</span></div>';
     document.body.appendChild(el);
   }
   function restoreSheet() {
@@ -133,6 +135,7 @@
       var k = a.getAttribute('data-a'), box = a.closest('.ncl');
       if (k === 'close') box.remove();
       if (k === 'restore') { box.remove(); restoreSheet(); }
+      if (k === 'help') { box.remove(); var hu = (NC.CONFIG && NC.CONFIG.HELP_URL) || 'https://t.me/assistantihp'; var w = window.Telegram && Telegram.WebApp; if (tw() && w.openTelegramLink) w.openTelegramLink(hu); else window.open(hu, '_blank'); }
       if (k === 'send') {
         var em = box.querySelector('input').value.trim(), m = box.querySelector('.msg');
         if (!/.+@.+\..+/.test(em)) { m.textContent = 'Проверь email.'; return; }
@@ -159,12 +162,14 @@
   function afterPay() {
     var m = location.search.match(/[?&]session_id=([^&]+)/); if (!m) return false;
     css(); msgSheet('Проверяю оплату…', 'Это займёт пару секунд.', 'Подождать');
-    api({ action: 'verify', sid: decodeURIComponent(m[1]), id: uid() }, function (r) {
+    var pend = {}; try { pend = JSON.parse(ls('nc_paying') || '{}'); } catch (e) {}
+    var who = pend.id || ls('nc_tg') || uid();
+    api({ action: 'verify', ses: decodeURIComponent(m[1]), id: who, price: pend.price || '' }, function (r) {
       document.querySelectorAll('.ncl').forEach(function (x) { x.remove(); });
       if (r.paid) {
-        st.paid = true; ls('nc_paid', '1'); if (r.id) { ls('nc_tid', r.id); cookie('nc_tid', r.id); }
+        st.paid = true; ls('nc_paid', '1'); ls('nc_paying', '');
         msgSheet('Оплата прошла', 'Спасибо! Все 28 дней челленджа открыты. Если начинали в Телеграме, просто откройте приложение там — доступ уже открыт.');
-      } else msgSheet('Не получилось проверить оплату', 'Если деньги списались, напишите нам в помощь — откроем доступ вручную.', 'Понятно');
+      } else msgSheet('Не получилось проверить оплату', 'Если деньги списались, напишите нам через «Помощь» — мы откроем доступ.', 'Понятно');
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       banner();
     });
