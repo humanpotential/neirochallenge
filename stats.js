@@ -13,7 +13,9 @@
   function send(ev) {
     var w = tw(), tid = ''; try { tid = localStorage.getItem('nc_tid') || ''; } catch (e) {}
     if (!w && !tid) return;   // вне Телеграма считаем только тех, кто поставил иконку через кнопку в Телеграме
-    var where = w ? 'Телеграм' : ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'Иконка на телефоне' : 'Браузер');
+    var where = w ? 'Телеграм' : 'Тильда';
+    var ua = navigator.userAgent || '', pf = (w && w.platform) || '';
+    var phone = /iPhone|iPad|iPod/.test(ua) || pf === 'ios' ? 'iPhone' : /Android/.test(ua) || pf === 'android' ? 'Android' : 'компьютер';
     var p = {}; try { p = JSON.parse(localStorage.getItem('nc_goals_v2')) || {}; } catch (e) {}
     var done = Object.keys(p.done || {}).filter(function (k) { return p.done[k]; }).map(Number);
     var weeks = Object.keys(p.weeksDone || {}).filter(function (k) { return p.weeksDone[k]; }).map(Number);
@@ -23,7 +25,7 @@
     var body = JSON.stringify({
       initData: w ? w.initData : '', event: ev, where: where,
       id: u.id || tid, name: [u.first_name, u.last_name].filter(Boolean).join(' '), user: u.username || '',
-      day: day > 28 ? 'все 28' : day, done: done.length, weeks: weeks.length,
+      day: day > 28 ? 'все 28' : day, week: day > 28 ? 4 : Math.ceil(day / 7), phone: phone,
       remind: rem === '1' ? 'да' : rem === 'asked' ? 'нажал, не подтвердил' : 'нет'
     });
     var key = ev + done.length + rem; if (key === last) return; last = key;   // не слать одно и то же дважды
