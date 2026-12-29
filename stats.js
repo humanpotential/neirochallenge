@@ -4,7 +4,7 @@
    Вставь между кавычками адрес веб-приложения Google (заканчивается на /exec). Пусто — статистика выключена. */
 (function () {
 
-  var STATS_URL = '';
+  var STATS_URL = 'https://script.google.com/macros/s/AKfycbxSokSGcvx_fwp57zBLsvnJWfDdasLDrNtlls0zueNdM45o8NS9QTSGQaOgW3jFJFlHhg/exec';
 
   /* ===== дальше ничего менять не нужно ===== */
   if (!STATS_URL) return;
