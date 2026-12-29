@@ -6,7 +6,7 @@ window.NC = window.NC || {}; NC.weeks = NC.weeks || {}; NC.sheets = NC.sheets ||
 NC.weeks[3] = {
 
   /* ===== ССЫЛКИ ===== */
-  tetrad: 'https://www.dropbox.com/scl/fi/8415ujtp3azrgnurr8tys/MOYTHELI_week3.pdf?rlkey=0fqlqxqc4espm8d4whg47f0f2&st=setiv7eh&dl=0',   // PDF рабочей тетради 3
+  tetrad: 'https://www.dropbox.com/scl/fi/tsxw7ak2wnq7fdvjz7fl5/3.pdf?rlkey=zpnx4xk3vdvmq7anv0ugui5ra&st=8pe0nsy2&dl=0',   // PDF рабочей тетради 3
   final:  '',   // <<< PDF итоговой таблицы недели 3 для дня 21: вставить между кавычками
   audio:  '',   // <<< аудио к неделе 3 (ссылка Dropbox): вставить между кавычками
   // карточки «Пример заполнения», написанные от руки: день → картинка (лежат в этом же репозитории)
