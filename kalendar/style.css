@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap");
+/* Четыре уровня текста:
+   1) крупный жирный — главное на экране; 2) цифры — цветом, чуть мельче;
+   3) обычный — поля и кнопки; 4) мелкий полупрозрачный.
+   Между строками текста везде 1.2. Отступы: внутри группы --u (1), между группами --u2 (2). */
+#lc{--u:10px;--u2:20px;--line:#2a3870;--now:#ff5a2b;--dim:rgba(255,255,255,.58);background:#0a1233;color:#fff;font:400 15px/1.2 Manrope,Arial,sans-serif;min-height:100vh;color-scheme:dark;text-align:left}
+#lc *{box-sizing:border-box;min-width:0;font-family:inherit}
+#lc [hidden]{display:none!important}
+#lc :focus-visible{outline:2px solid #fff;outline-offset:2px}
+#lc p,#lc h2{margin:0;color:#fff}
+#lc .in{max-width:1000px;margin:auto;padding:28px 20px 56px}
+#lc.tabs .in{padding-bottom:100px}
+/* на экранах событий только календарь: показатели, возраст и установка остаются на первом экране */
+#lc.tabs .cols{grid-template-columns:minmax(0,1fr);max-width:460px;margin:auto}
+#lc.tabs .cols>section+section{display:none}
+#lc .cols{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:calc(var(--u2)*2) 64px;align-items:start}
+#lc .view{max-width:460px;margin:auto}
+/* 1 */
+#lc .big{font-size:36px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+#lc h2{font-size:20px;line-height:1.2;font-weight:700}
+#lc #lc-t1{line-height:1.2;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+/* 2 */
+#lc #lc-t2{margin-top:var(--u);line-height:30px;font-size:15px;font-weight:400}
+#lc #lc-t2 b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+#lc #lc-t2 span:first-child{color:var(--dim)}
+/* 4 */
+#lc .small,#lc #lc-t3{font-size:13px;line-height:1.2;font-weight:400;color:var(--dim)}
+#lc #lc-t3{margin-bottom:var(--u2)}
+#lc .big+.small{margin-top:var(--u)}
+#lc canvas{display:block;width:100%;height:auto}
+#lc canvas~.small{margin-top:var(--u2)}
+/* числа под календарём: цифры крупно, слова мелко */
+/* показатели и ползунки собраны в плотные блоки */
+#lc dl,#lc .block{margin:0 0 var(--u2);padding:var(--u) 14px;border-radius:5px;background:#101945}
+#lc .block{margin:var(--u2) 0 0}
+/* числа стоят друг под другом, слова после них начинаются с одной линии */
+#lc dl{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;row-gap:6px}
+#lc dl div,#lc dl dd{display:contents}
+#lc dl dd>b{text-align:right}#lc dl dd>span{white-space:pre}
+#lc dt{font-size:13px;color:var(--dim);font-weight:400}
+#lc dd{margin:0;font-size:13px;color:var(--dim)}
+#lc dd b{font-size:22px;line-height:1.1;font-weight:600;color:#fff;letter-spacing:-.02em}
+/* 3: поля и кнопки */
+#lc .date{display:flex;gap:var(--u2);max-width:440px}
+#lc .date label{font-size:13px;color:var(--dim)}
+/* дата — просто крупный текст с маленькой стрелкой рядом */
+#lc select{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;padding:0 16px 0 0;border:0;border-radius:0;color:var(--g,#fff);font-size:26px;font-weight:600;letter-spacing:-.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238793c4' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1px center}
+#lc select[id*="m"]{font-size:19px;font-weight:500;letter-spacing:0}
+#lc select:invalid{color:var(--dim);font-size:16px;font-weight:400;letter-spacing:0}
+#lc option{background:#101945;color:#fff;font-size:16px;font-weight:400}
+#lc label select{margin-top:0}
+/* сюда человек пишет сам, поэтому белое поле */
+#lc input[type=text]{display:block;width:100%;height:50px;margin:var(--u) 0 0;padding:0 14px;border:0;border-radius:5px;background:#fff;color:#0a1233;font-size:19px;font-weight:700;letter-spacing:-.01em}
+#lc input::placeholder{color:#717ba0;font-size:17px;font-weight:400;letter-spacing:0;opacity:1}
+#lc button{display:block;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:5px;background:var(--now);color:#0a1233;font-weight:700;font-size:17px;cursor:pointer}
+#lc .link{background:none;color:#fff;border:1px solid #46569c;font-weight:500;font-size:15px;min-height:46px}
+#lc .back{width:auto;border:0;padding:0;margin:0 0 var(--u);color:var(--dim);font-size:13px;font-weight:400}
+#lc #lc-again,#lc .g .top button{width:auto;min-height:44px;padding:0;background:none;color:var(--dim);font-size:13px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+/* первый экран */
+/* ===== ОБЛОЖКА по макету Анны: тёмно-синий фон, белые и серые точки ===== */
+#lc.hello{background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 16.66vw),
+ radial-gradient(75% 45% at 0% 78%,rgba(42,52,190,.62),transparent 72%),
+ radial-gradient(60% 45% at 100% 62%,rgba(150,52,34,.34),transparent 75%),#0a1030}
+#lc.hello .in{padding:min(5.5vh,44px) 30px 24px}
+#lc #lc-first{--f:clamp(60px,calc((100dvh - 90vw - 201px)/1.64),20.6vw);display:flex;flex-direction:column;max-width:460px;margin:auto;min-height:calc(100vh - min(5.5vh,44px) - 24px);min-height:calc(100dvh - min(5.5vh,44px) - 24px)}
+/* 90 лет, в ряду десять: тонкие кружки с возрастом, крупные фото, оранжевые вспышки */
+#lc #lc-mosaic{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:100%;max-width:min(100%,calc((100dvh - 255px - var(--f)*1.64)*1.11))}
+#lc .dot{position:relative;aspect-ratio:1;z-index:0}
+#lc .dot i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(170,182,240,.42);color:#a3aeea;font-size:10px;font-style:normal;font-weight:400;animation:lc-blink 1s ease-in-out infinite;transition:opacity .15s}
+#lc .dot.old i{border-color:transparent;background:rgba(120,136,225,.24);animation:none}
+#lc .dot.hot{z-index:1}
+#lc .dot.hot i{border-color:transparent;background:#ff4f22;color:#fff;font-weight:600;box-shadow:0 0 20px 3px rgba(255,79,34,.5);animation:none}
+#lc .dot.under i{opacity:0;box-shadow:none}
+#lc .dot img{position:absolute;left:0;top:0;width:calc(200% + 5px);height:calc(200% + 5px);max-width:none;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.35);transition:transform .28s cubic-bezier(.3,1.3,.4,1),opacity .14s;pointer-events:none}
+#lc .dot.big{z-index:3}
+#lc .dot.big img{opacity:1;transform:none;box-shadow:0 6px 22px rgba(4,8,30,.55)}
+@keyframes lc-blink{0%,100%{background:rgba(170,182,240,0)}50%{background:rgba(196,206,255,.42)}}
+@media(prefers-reduced-motion:reduce){#lc .dot i{animation:none;transition:opacity .5s,background-color .5s}#lc .dot img{transform:none;transition:opacity .5s}}
+#lc #lc-h1{width:min-content;margin:auto 0 0 -5px;padding-top:var(--u2);font-size:var(--f);line-height:.82;font-weight:300;letter-spacing:-.035em;color:rgba(255,255,255,.115)}
+#lc #lc-low{padding-top:var(--u2)}
+/* стеклянная кнопка */
+#lc #lc-low button{position:relative;max-width:none;margin:0;min-height:60px;padding:0 8px;border:1px solid rgba(255,255,255,.34);border-radius:7px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(3,6,28,.45);color:#fff;font-size:min(5vw,21px);font-weight:500;letter-spacing:0;transition:transform .15s}
+#lc #lc-low button:active{transform:scale(.985)}
+/* кнопка — главная, подпись — мелкая и тихая, дата — три овала со стрелками, на которые нажимают */
+#lc #lc-low h3{margin:24px 0 0;font-size:13px;line-height:1.2;font-weight:400;text-align:center;color:rgba(255,255,255,.58)}
+#lc #lc-low label{font-size:0}
+#lc #lc-low .date{display:grid;grid-template-columns:1fr 1.75fr 1.3fr;gap:8px;max-width:none;margin-top:var(--u)}
+#lc #lc-low select,#lc #lc-low select[id*="m"]{width:100%!important;height:44px;padding:0 24px 0 15px;border:1px solid rgba(170,182,240,.42);border-radius:22px;color:#fff;font-size:16px;font-weight:500;letter-spacing:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c4ceff' stroke-width='1.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center}
+#lc #lc-low #lc-bad{text-align:center;color:#fff}
+/* Компьютер и совсем низкий экран телефона: сетка, название, кнопка и дата одной ширины --w, края совпадают слева и справа */
+@media(min-width:600px),(max-height:639px){
+#lc #lc-first{--w:min(100%,clamp(270px,calc((100dvh - 268px)*.94),460px));width:var(--w);max-width:none;container-type:inline-size}
+#lc #lc-mosaic{max-width:none}
+#lc #lc-h1{width:auto;white-space:nowrap;margin-left:-1.6cqw;font-size:18.3cqw;line-height:1}
+#lc #lc-low button{font-size:min(21px,calc(4.56cqw + 3px))}
+}
+#lc #lc-bad,#lc .err{color:#ffb39c;font-style:normal;font-size:14px;font-weight:600}
+#lc #lc-bad:empty,#lc .err:empty,#lc #lc-msg:empty{display:none}
+#lc #lc-start,#lc #lc-intro button{margin-top:var(--u2)}
+#lc #lc-intro{margin-bottom:var(--u2)}
+#lc #lc-keep{max-width:none;margin-top:var(--u2)}
+#lc #lc-gedit{width:auto;border:0;padding:0;color:var(--dim);font-size:13px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+/* экран с событиями */
+#lc #lc-rows{margin-top:var(--u2)}
+/* плашки событий: каждая своего цвета, текст на них тёмный */
+#lc .g{--ink:#1d1a22;background:var(--g);border-radius:5px;padding:14px 14px 8px;margin-bottom:var(--u2)}
+#lc .g select{color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d1a22' stroke-width='1.5'/%3E%3C/svg%3E")}
+#lc .g select:invalid{color:rgba(29,26,34,.8)}
+#lc .g .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#lc .g .top b{font-size:15px;line-height:1.2;font-weight:700;color:var(--ink)}
+#lc .g .top button{color:var(--ink);min-height:0;line-height:1.2;position:relative}
+#lc .g .top button::after{content:"";position:absolute;inset:-14px -8px}
+#lc .g .when{margin:12px 0 0;font-size:13px;line-height:1.2;color:rgba(29,26,34,.8)}
+#lc .g .date{margin-top:0}
+#lc .err{margin-bottom:var(--u)}
+#lc #lc-gclear,#lc #lc-print{margin-top:var(--u)}
+/* последний экран */
+#lc #lc-slide{text-align:center;max-width:460px;margin:auto}
+#lc #lc-slide .back{text-align:left}
+#lc .ph{position:relative;width:fit-content;margin:var(--u2) auto}
+#lc .ph span{position:absolute;left:0;right:0;top:11%;font-size:46px;line-height:1;font-weight:300;opacity:.4}
+#lc .ph.white span{color:#0a1233}
+#lc #lc-out{display:block;max-width:100%;max-height:calc(100vh - 350px);max-height:calc(100dvh - 350px);width:auto;height:auto;border:1px solid var(--line)}
+#lc #lc-msg{margin-top:var(--u2)}
+#lc #lc-again{margin:var(--u2) auto 0}
+/* логотип: только в конце последнего экрана */
+#lc #lc-logo{display:block;width:fit-content;margin:calc(var(--u2)*2) auto 0;padding:10px;opacity:.75;border:0;line-height:0}
+#lc #lc-logo img{display:block;width:122px;height:22px}
+#lc #lc-slot3{margin-top:var(--u2);text-align:left}
+#lc #lc-slot3 details{border-top:1px solid var(--line)}
+/* настройки и установка */
+#lc details{border-bottom:1px solid var(--line);margin:0}
+#lc summary{min-height:46px;padding:12px 0;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none}
+#lc summary::-webkit-details-marker{display:none}
+#lc summary::after{content:"";width:8px;height:8px;margin:0 5px 4px 0;border:solid #c4ceff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+#lc details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#lc #lc-install[open],#lc #lc-set[open]{padding-bottom:var(--u2)}
+#lc .row{padding:4px 0 0}#lc .row:last-child{padding-bottom:4px}
+#lc .row label{display:flex;align-items:center;gap:10px}
+#lc .row i{width:18px;height:13px;flex:none}
+#lc .row b{margin-left:auto;font-weight:600}
+#lc input[type=range]{display:block;width:100%;height:28px;margin:0;accent-color:var(--now)}
+#lc fieldset{border:0;padding:0;margin:var(--u2) 0 0}
+#lc legend{font-size:13px;color:var(--dim);padding:0 0 var(--u)}
+#lc .pick{display:flex}
+#lc .pick label{position:relative;flex:1}
+#lc .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#lc .pick span{display:grid;place-items:center;height:44px;padding:0 6px;border:1px solid var(--line)}
+#lc .pick input:checked+span{background:#fff;color:#0a1233;font-weight:700}
+#lc .pick input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+#lc .pick label:first-child span{border-radius:5px 0 0 5px}#lc .pick label:last-child span{border-radius:0 5px 5px 0}
+#lc #lc-steps h3{margin:var(--u) 0 0;font-size:15px;line-height:1.2;font-weight:700;color:#fff}
+#lc #lc-steps ol{list-style:none;counter-reset:n;margin:var(--u) 0 var(--u2);padding:0}
+#lc #lc-steps li{counter-increment:n;display:flex;gap:12px;margin:0 0 var(--u);font-size:15px;line-height:1.3}
+#lc #lc-steps li::before{content:counter(n);flex:none;width:24px;height:24px;margin-top:-2px;border-radius:50%;background:var(--now);color:#0a1233;font-size:13px;line-height:24px;font-weight:700;text-align:center}
+#lc #lc-steps svg{width:20px;height:20px;margin:0 2px;vertical-align:-4px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* закладки: открытая заметная, остальные тихие */
+#lc #lc-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0a1233;padding-bottom:env(safe-area-inset-bottom)}
+#lc #lc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#lc #lc-tabs button{max-width:none;min-height:58px;padding:6px 5px;hyphens:auto;-webkit-hyphens:auto;border-radius:0;border-top:3px solid var(--g);background:#101945;color:rgba(255,255,255,.66);font-size:12px;font-weight:400;line-height:1.2}
+#lc #lc-tabs button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#lc #lc-tabs button[aria-current=true]{background:var(--g);color:#0a1233;font-weight:700}
+#lc #lc-tabs button:focus-visible{outline-offset:-5px}
+@media(max-width:820px){#lc .cols{grid-template-columns:minmax(0,1fr);max-width:460px;margin:auto}#lc .in{padding-top:22px}}
+@media(max-height:639px) and (max-width:599px){#lc #lc-low select,#lc #lc-low select[id*="m"]{padding:0 20px 0 11px;font-size:15px;background-position:right 10px center}}
+/* лист для печати */
+#lc #lc-sheet{max-width:760px;margin:auto;text-align:center}
+#lc #lc-sheet .back{text-align:left}
+#lc #lc-zoom{min-height:0;margin:var(--u2) 0 var(--u);padding:0;border-radius:0;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-in;line-height:0}
+#lc #lc-zoom img{display:block;width:100%;height:auto;max-width:none}
+#lc #lc-zoom.on{cursor:zoom-out}#lc #lc-zoom.on img{width:260%}
+#lc #lc-doprint,#lc #lc-dosave{max-width:460px;margin:var(--u) auto 0}
+#lc #lc-doprint{margin-top:var(--u2)}
+#lc #lc-smsg{margin-top:var(--u2)}#lc #lc-smsg:empty{display:none}
+#life-paper{display:none}
+@media print{
+@page{size:A4 landscape;margin:0}
+body.life-print{margin:0!important;padding:0!important;background:#fff!important}
+body.life-print>*:not(#life-paper){display:none!important}
+body.life-print>#life-paper{display:block;width:100%;height:auto;margin:0;break-inside:avoid}
+}
