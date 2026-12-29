@@ -37,7 +37,7 @@ NC.weeks[3] = {
   days: {
     15: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den15.jpg',
-      title:'Цели. Куда уходит время', minutes:5,
+      title:'Ресурс. Куда уходит время', minutes:5,
       blocks:[
         {type:'text', text:'Открой тетрадь и разложи по часам свой рабочий день и выходной. Оценивай свой самый обычный день (не рассматривай праздники или отпуск).'},
         {type:'steps', items:[
@@ -61,7 +61,7 @@ NC.weeks[3] = {
     },
     16: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den16.jpg',
-      title:'Цели. Где теряется время', minutes:5,
+      title:'Ресурс. Где теряется время', minutes:5,
       blocks:[
         {type:'text', text:'Сегодня проведи мониторинг своего времени. Чаще всего оно теряется в мелочах, которые повторяются каждый день: переписка, поиск вещей по утрам, скроллинг «на минутку». По отдельности они незаметны, а вместе забирают целые дни.'},
         {type:'steps', items:[
@@ -84,7 +84,7 @@ NC.weeks[3] = {
     },
     17: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den17.jpg',
-      title:'Цели. Если не получилось', minutes:5,
+      title:'Ресурс. Если не получилось', minutes:5,
       blocks:[
         {type:'text', text:'В жизни постоянно случаются десятки событий, которые нарушают наши планы. Болезни, ливень, слёзы подруги — всё это влияет на нас. Цели чаще всего бросают не из-за лени, а потому что как только сбиваешься с плана, вернуться к нему всегда сложно. Поэтому важно заключить с собой сделку, как действуешь, если случится срыв:'},
         {type:'steps', items:[
@@ -111,7 +111,7 @@ NC.weeks[3] = {
     },
     18: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den18.jpg',
-      title:'Цели. Что можно передать', minutes:5,
+      title:'Ресурс. Что можно передать', minutes:5,
       blocks:[
         {type:'text', text:'Подумай, что ты делаешь за других, хотя они вполне справились бы сами.'},
         {type:'steps', items:[
@@ -130,7 +130,7 @@ NC.weeks[3] = {
     },
     19: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den19.jpg',
-      title:'Цели. Сколько я это откладываю', minutes:5,
+      title:'Ресурс. Сколько я это откладываю', minutes:5,
       blocks:[
         {type:'text', text:'Многие цели у нас появились не вчера. Сегодня посмотрим, сколько лет ты их откладываешь.'},
         {type:'steps', items:[
@@ -149,7 +149,7 @@ NC.weeks[3] = {
     },
     20: {
       sheet:'https://humanpotential.github.io/neirochallenge/w3-den20.jpg',
-      title:'Цели. Отдых — часть процесса', minutes:5,
+      title:'Ресурс. Отдых — часть процесса', minutes:5,
       blocks:[
         {type:'text', text:'Без отдыха план обычно держится две-три недели, а потом человек выдыхается. Поэтому отдых мы тоже вписываем в план.'},
         {type:'steps', items:[
