@@ -48,6 +48,7 @@
     setTimeout(function () { if (!done) cb({ ok: false }); }, 12000);
     document.head.appendChild(s);
   }
+  NC.api = api;
   function hadProgress() {
     try { var p = JSON.parse(localStorage.getItem('nc_goals_v2') || '{}'); return Object.keys(p.done || {}).length > 0; } catch (e) { return false; }
   }
@@ -80,7 +81,7 @@
     c.textContent =
       '.ncp{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#232a47,#3a4370);color:#fff;box-shadow:0 10px 24px -14px #14162880}' +
       '.ncp b{display:block;font-size:19px;font-weight:500;margin-bottom:4px}.ncp small{display:block;opacity:.78;font-size:14px;line-height:1.35}' +
-      '.ncp .t{font-variant-numeric:tabular-nums}.ncp button,.ncl button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:13px;font:500 16px/1 inherit;font-family:inherit;background:#f0561d;color:#fff;cursor:pointer}' +
+      '.ncp .t{font-variant-numeric:tabular-nums}.ncp .tl{display:block;margin-top:10px;text-align:center;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer}.ncp button,.ncl button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:13px;font:500 16px/1 inherit;font-family:inherit;background:#f0561d;color:#fff;cursor:pointer}' +
       '.ncl{position:fixed;inset:0;z-index:9998;background:#14162899;display:flex;align-items:flex-end;justify-content:center}' +
       '.ncl .in{width:100%;max-width:520px;background:#f3f3f2;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));color:#141414}' +
       '.ncl h3{margin:0 0 8px;font-size:22px;font-weight:500}.ncl p{margin:0 0 14px;font-size:15px;line-height:1.4;color:#3a3b40}' +
@@ -99,6 +100,7 @@
     if (g.open && g.price === 19) html = '<b>Суперцена 19 € вместо 39 €</b><small>Действует ещё <span class="t">' + left(g.ends - now()) + '</span>. Потом такой цены не будет.</small><button data-p="19">Купить за 19 €</button>';
     else if (g.open) html = '<b>Все задания открыты ещё <span class="t">' + left(g.ends - now()) + '</span></b><small>Купи доступ сейчас за 22 € вместо 39 €.</small><button data-p="22">Купить за 22 €</button>';
     else html = '<b>Пробные сутки закончились</b><small>Прогресс сохранён. Чтобы открыть все 28 дней, оплати доступ.</small><button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button>';
+    html += '<span class="tl" data-a="tetrad">Пройти самостоятельно: тетрадь бесплатно</span>';
     if (!old) { old = document.createElement('div'); old.className = 'ncp'; home.parentNode.insertBefore(old, home); }
     if (old.innerHTML !== html) old.innerHTML = html;
   }
@@ -110,7 +112,7 @@
     el.innerHTML = '<div class="in"><button class="x" data-a="close">×</button><h3>Пробные сутки закончились</h3>' +
       '<p>Твой прогресс сохранён. Чтобы продолжить и открыть все 28 дней челленджа, оплати доступ. Оплата один раз, доступ навсегда.</p>' +
       '<div class="pr"><b>' + g.price + ' €</b>' + (offer ? '<s>39 €</s><small>Только сегодня. Предложение закончится через ' + left(g.ends - now()) + '</small>' : '') + '</div>' +
-      '<button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button><span class="lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</span></div>';
+      '<button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button><span class="lk" data-a="tetrad">Пока не готовы? Тетрадь бесплатно</span><span class="lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</span></div>';
     document.body.appendChild(el);
   }
   function restoreSheet() {
@@ -130,6 +132,8 @@
     var t = e.target;
     var b = t.closest && t.closest('.ncp button[data-p], .ncl button[data-p]');
     if (b) { e.preventDefault(); go(+b.getAttribute('data-p')); return; }
+    var tt = t.closest && t.closest('[data-a="tetrad"]');
+    if (tt && NC.openTetrad) { e.preventDefault(); var bx = tt.closest('.ncl'); if (bx) bx.remove(); NC.openTetrad(); return; }
     var a = t.closest && t.closest('.ncl [data-a]');
     if (a) {
       var k = a.getAttribute('data-a'), box = a.closest('.ncl');
@@ -177,12 +181,24 @@
   }
 
   function check() {
-    api({ action: 'status', id: uid(), src: tw() ? 'tg' : 'web', old: hadProgress() ? '1' : '0' }, function (r) {
+    var dv = NC.dev || function (cb) { cb({ fp: '', ip: '' }); };
+    dv(function (d) { api({ action: 'status', id: uid(), src: tw() ? 'tg' : 'web', old: hadProgress() ? '1' : '0', fp: d.fp, ip: d.ip }, function (r) {
       if (r.ok) { st.start = r.start; st.skew = r.now - Date.now(); st.paid = !!r.paid; ls('nc_start', String(r.start)); if (r.paid) ls('nc_paid', '1'); }
       else { st.start = +ls('nc_start') || Date.now(); ls('nc_start', String(st.start)); st.paid = ls('nc_paid') === '1'; }
       st.ready = true; banner();
-    });
+    }); });
   }
+
+  // кнопка «Открыть доступ» из письма с тетрадью: ?pay=КОД → таблица решает цену (19 € в первые 24 часа, потом 39 €)
+  (function fromLetter() {
+    var m = location.search.match(/[?&]pay=([a-f0-9]{16})/); if (!m) return;
+    css(); msgSheet('Открываю оплату…', 'Это займёт пару секунд.', 'Подождать');
+    api({ action: 'go', c: m[1] }, function (r) {
+      if (r && r.ok && /^https:\/\/buy\.stripe\.com\//.test(r.url)) { ls('nc_paying', JSON.stringify({ id: uid(), price: r.price, t: Date.now() })); location.replace(r.url); return; }
+      document.querySelectorAll('.ncl').forEach(function (x) { x.remove(); });
+      msgSheet('Ссылка не сработала', 'Напишите нам через «Помощь», и мы откроем доступ.', 'Понятно');
+    });
+  })();
 
   if (!PAY_ON) return;
   css(); uid();
