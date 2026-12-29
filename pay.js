@@ -74,63 +74,102 @@
     return (h ? h + ':' + p(m) : m) + ':' + p(x);
   }
 
-  /* ---------- оформление ---------- */
+  /* ---------- оформление (утверждённый дизайн, шрифт Manrope) ---------- */
+  var WEEKS = [['#afad6e', 'Чего я хочу?', 'Таблица целей и приоритетов'], ['#94abc6', 'Как туда дойти?', 'Этапы каждой цели'],
+               ['#9a95a9', 'Где взять время?', 'Аудит времени'], ['#7f9fa3', 'Как действую?', 'Календарь действий']];
+  function pct(p) { return Math.round((FULL - p) / FULL * 100); }
   function css() {
     if (document.getElementById('ncpay-css')) return;
+    var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap'; document.head.appendChild(f);
     var c = document.createElement('style'); c.id = 'ncpay-css';
     c.textContent =
-      '.ncp{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#232a47,#3a4370);color:#fff;box-shadow:0 10px 24px -14px #14162880}' +
-      '.ncp b{display:block;font-size:19px;font-weight:500;margin-bottom:4px}.ncp small{display:block;opacity:.78;font-size:14px;line-height:1.35}' +
-      '.ncp .t{font-variant-numeric:tabular-nums}.ncp .tl{display:block;margin-top:10px;text-align:center;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer}.ncp button,.ncl button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:13px;font:500 16px/1 inherit;font-family:inherit;background:#f0561d;color:#fff;cursor:pointer}' +
-      '.ncl{position:fixed;inset:0;z-index:9998;background:#14162899;display:flex;align-items:flex-end;justify-content:center}' +
-      '.ncl .in{width:100%;max-width:520px;background:#f3f3f2;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));color:#141414}' +
-      '.ncl h3{margin:0 0 8px;font-size:22px;font-weight:500}.ncl p{margin:0 0 14px;font-size:15px;line-height:1.4;color:#3a3b40}' +
-      '.ncl .pr{padding:14px 16px;border-radius:14px;background:#fff;margin-bottom:6px}.ncl .pr s{opacity:.5;margin-left:6px}.ncl .pr b{font-size:26px;font-weight:500}' +
-      '.ncl .pr small{display:block;color:#8a8b91;font-size:13px;margin-top:4px}.ncl .lk{display:block;text-align:center;margin-top:14px;color:#3a3b40;font-size:14px;text-decoration:underline;cursor:pointer}' +
-      '.ncl input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid #dcdcdc;font:16px inherit;font-family:inherit;margin-bottom:4px}' +
-      '.ncl .x{float:right;border:0;background:none;font-size:22px;color:#8a8b91;width:auto;margin:0;padding:0 4px;cursor:pointer}';
+      '.ncp,.ncl{font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
+      '.ncp{margin:0 0 14px;padding:18px;border-radius:10px;color:#fff;background:linear-gradient(160deg,#4a5275,#232a47);box-shadow:0 14px 30px -14px #14162899}' +
+      '.ncp.sea{background:linear-gradient(160deg,#4f7177,#22363d)}' +
+      '.ncp .nc-hd{display:flex;justify-content:space-between;align-items:flex-start}.ncp .nc-tt{font-size:22px;font-weight:600;line-height:1.15}' +
+      '.nc-pct{font-weight:700;background:#c7a739;color:#1d2340;padding:3px 9px;border-radius:6px;font-size:22px;line-height:1.2}' +
+      '.ncp .nc-pr{display:flex;align-items:baseline;margin:12px 0 2px}.ncp .nc-pr b{font-size:40px;font-weight:600}.ncp .nc-pr s,.ncl .nc-pr s{color:#c9cbe0;margin-left:10px}.ncp .nc-pr s{font-size:18px}' +
+      '.ncp .nc-ph{font-size:18px;font-weight:600;line-height:1.3;margin:6px 0 4px}' +
+      '.nc-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0;border-radius:10px;margin-top:14px;cursor:pointer;font:600 16px Manrope,Arial,sans-serif;background:#f0561d;color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 12px 26px -10px #f0561dcc}' +
+      '.nc-btn.gd{background:#c7a739;color:#1d2340;box-shadow:none}' +
+      '.nc-ct{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}.nc-ct>span{font-size:12px;color:#c9cbe0}' +
+      '.nc-ct i{display:inline-flex;flex-direction:column;align-items:center;min-width:44px;padding:5px 0;border-radius:6px;background:#ffffff1a;font-style:normal}' +
+      '.nc-ct i b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}.nc-ct i small{font-size:9px;color:#c9cbe0}' +
+      '.ncl{position:fixed;inset:0;z-index:9998;overflow-y:auto;color:#fff;background:linear-gradient(180deg,#5a6283 0%,#3d4566 40%,#2a3050 75%,#1a1e36 100%)}' +
+      '.ncl .nc-in{max-width:420px;margin:0 auto;min-height:100%;box-sizing:border-box;padding:70px 18px calc(28px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column}' +
+      '.ncl .nc-x{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:#f6f6f4;color:#141414;font-size:18px;cursor:pointer}' +
+      '.ncl h3{margin:0 0 22px;font-size:22px;line-height:1.35;font-weight:400}.ncl p{margin:0;font-size:14px;line-height:1.5;color:#c9cbe0}' +
+      '.ncl .nc-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}' +
+      '.ncl .nc-cd{background:#ffffff1a;border:1px solid #ffffff2e;border-radius:10px;padding:12px;min-height:124px;box-sizing:border-box;transition:background .6s,border-color .6s}' +
+      '.ncl .nc-cd.on{background:#ffffff33;border-color:#ffffff66}' +
+      '.ncl .nc-cd span{display:flex;width:34px;height:34px;border-radius:7px;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#141414}' +
+      '.ncl .nc-cd b{display:block;font-size:15px;font-weight:600;margin-top:12px}.ncl .nc-cd small{display:block;font-size:12px;color:#b9bccb;margin-top:3px}' +
+      '.ncl .nc-ex{font-size:13px;line-height:1.5;color:#d6d8e6;margin:22px 0 0}' +
+      '.ncl .nc-pb{margin-top:auto;padding-top:34px}.ncl .nc-tg{display:flex;justify-content:center;align-items:center;gap:10px;font-size:18px;font-weight:600}.ncl .nc-tg .nc-pct{font-size:16px}' +
+      '.ncl .nc-pr{font-size:52px;font-weight:600;letter-spacing:-.02em;line-height:1;margin-top:14px}.ncl .nc-pr s{font-size:20px;font-weight:400}' +
+      '.ncl .nc-lk{display:block;margin-top:16px;color:#d6d8e6;font-size:13px;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}' +
+      '.ncl .nc-stripes{display:flex;justify-content:center;gap:6px;margin:60px 0 28px}.ncl .nc-stripes i{width:14px;height:44px;border-radius:2px}' +
+      '.ncl .nc-cap{font-size:11px;letter-spacing:.16em;color:#d9dbe8}';
     document.head.appendChild(c);
   }
+  function counter(ms) {
+    ms = Math.max(0, ms); var s = Math.floor(ms / 1000), v = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60], l = ['ч', 'мин', 'сек'];
+    return '<div class="nc-ct"><span>Действует ещё</span>' + v.map(function (n, k) { return '<i><b>' + (n < 10 ? '0' : '') + n + '</b><small>' + l[k] + '</small></i>'; }).join('') + '</div>';
+  }
 
-  /* ---------- плашка на главной ---------- */
+  /* ---------- плашка на главной: суперцена и выгодная цена ---------- */
   function banner() {
     var home = document.querySelector('#app .tday'); var old = document.querySelector('.ncp');
     if (!PAY_ON || !st.ready || st.paid || !home) { if (old) old.remove(); return; }
-    var g = stage(), html;
-    if (g.open && g.price === 19) html = '<b>Суперцена 19 € вместо 39 €</b><small>Действует ещё <span class="t">' + left(g.ends - now()) + '</span>. Потом такой цены не будет.</small><button data-p="19">Купить за 19 €</button>';
-    else if (g.open) html = '<b>Все задания открыты ещё <span class="t">' + left(g.ends - now()) + '</span></b><small>Купи доступ сейчас за 22 € вместо 39 €.</small><button data-p="22">Купить за 22 €</button>';
-    else html = '<b>Пробные сутки закончились</b><small>Прогресс сохранён. Чтобы открыть все 28 дней, оплати доступ.</small><button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button>';
-    html += '<span class="tl" data-a="tetrad">Пройти самостоятельно: тетрадь бесплатно</span>';
-    if (!old) { old = document.createElement('div'); old.className = 'ncp'; home.parentNode.insertBefore(old, home); }
+    var g = stage(), offer = g.price < FULL, sup = g.price === 19, html;
+    if (offer) html = '<div class="nc-hd"><span class="nc-tt">' + (sup ? 'Суперцена' : 'Выгодная цена') + '</span><span class="nc-pct">−' + pct(g.price) + '%</span></div>' +
+      '<div class="nc-pr"><b>' + g.price + ' €</b><s>39 €</s></div>' +
+      '<div class="nc-ph">' + (sup ? 'Суперцена для самых решительных' : 'Оплати сегодня — доступ навсегда') + '</div>' +
+      '<button class="nc-btn" data-p="' + g.price + '">' + (sup ? 'Суперцена' : 'Выгодная цена') + '</button>' + counter(g.ends - now());
+    else html = '<div class="nc-hd"><span class="nc-tt">Все 28 дней</span></div><div class="nc-pr"><b>39 €</b></div>' +
+      '<div class="nc-ph">Оплати сегодня — доступ навсегда</div><button class="nc-btn" data-p="39">Открыть все 28 дней</button>';
+    if (!old) { old = document.createElement('div'); home.parentNode.insertBefore(old, home); }
+    old.className = 'ncp' + (offer && !sup ? ' sea' : '');
     if (old.innerHTML !== html) old.innerHTML = html;
   }
 
-  /* ---------- окно «доступ закрыт» ---------- */
+  /* ---------- экран, когда задания закрыты ---------- */
+  var spin = 0;
+  function lockHTML() {
+    var g = stage(), offer = g.price < FULL;
+    return '<div class="nc-in"><button class="nc-x" data-a="close" aria-label="Закрыть">✕</button>' +
+      '<h3>Чтобы желание сбылось,<br>нужно понять:</h3><div class="nc-cards">' +
+      WEEKS.map(function (w, i) { return '<div class="nc-cd' + (i === Math.floor(spin / 2) % 4 ? ' on' : '') + '"><span style="background:' + w[0] + '">0' + (i + 1) + '</span><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('') +
+      '</div><div class="nc-ex">Пройди этот путь вместе с экспертом, опираясь<br>на нейробиологию и когнитивную психологию</div><div class="nc-pb">' +
+      (offer ? '<div class="nc-tg">Выгодная цена<span class="nc-pct">−' + pct(g.price) + '%</span></div>' : '') +
+      '<div class="nc-pr">' + g.price + ' €' + (offer ? '<s>39 €</s>' : '') + '</div>' +
+      '<button class="nc-btn" data-p="' + g.price + '" style="margin-top:20px">Открыть все 28 дней</button>' +
+      (offer ? counter(g.ends - now()) : '') +
+      '<button class="nc-lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</button></div></div>';
+  }
   function lockSheet() {
-    css(); var g = stage(), offer = g.price < FULL;
-    var el = document.createElement('div'); el.className = 'ncl';
-    el.innerHTML = '<div class="in"><button class="x" data-a="close">×</button><h3>Пробные сутки закончились</h3>' +
-      '<p>Твой прогресс сохранён. Чтобы продолжить и открыть все 28 дней челленджа, оплати доступ. Оплата один раз, доступ навсегда.</p>' +
-      '<div class="pr"><b>' + g.price + ' €</b>' + (offer ? '<s>39 €</s><small>Только сегодня. Предложение закончится через ' + left(g.ends - now()) + '</small>' : '') + '</div>' +
-      '<button data-p="' + g.price + '">Оплатить ' + g.price + ' €</button><span class="lk" data-a="tetrad">Пока не готовы? Тетрадь бесплатно</span><span class="lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</span></div>';
-    document.body.appendChild(el);
+    css(); var el = document.querySelector('.ncl.lock'); if (el) return;
+    el = document.createElement('div'); el.className = 'ncl lock'; el.setAttribute('role', 'dialog'); el.innerHTML = lockHTML(); document.body.appendChild(el);
   }
-  function restoreSheet() {
-    css(); var el = document.createElement('div'); el.className = 'ncl';
-    el.innerHTML = '<div class="in"><button class="x" data-a="close">×</button><h3>Восстановить доступ</h3>' +
-      '<p>Напиши email, который указывали при оплате в Stripe.</p><input type="email" placeholder="email" autocomplete="email">' +
-      '<button data-a="send">Восстановить</button><p class="msg" style="margin:10px 0 0"></p></div>';
-    document.body.appendChild(el);
-  }
+  function restoreSheet() {}
   function msgSheet(title, text, btn) {
     css(); var el = document.createElement('div'); el.className = 'ncl';
-    el.innerHTML = '<div class="in"><h3>' + title + '</h3><p>' + text + '</p><button data-a="close">' + (btn || 'Продолжить') + '</button></div>';
+    el.innerHTML = '<div class="nc-in"><h3 style="margin-top:80px">' + title + '</h3><p>' + text + '</p><div class="nc-pb"><button class="nc-btn gd" data-a="close">' + (btn || 'Продолжить') + '</button></div></div>';
     document.body.appendChild(el);
   }
+  function paidSheet() {
+    css(); var el = document.createElement('div'); el.className = 'ncl';
+    el.innerHTML = '<div class="nc-in"><div class="nc-stripes">' + WEEKS.map(function (w) { return '<i style="background:' + w[0] + '"></i>'; }).join('') + '</div>' +
+      '<div class="nc-cap">ДОСТУП ОТКРЫТ</div><h3 style="margin:12px 0 16px;font-size:26px">Спасибо!<br>Все 28 дней твои.</h3>' +
+      '<p>Если челлендж был начат в Телеграме, открой приложение там: доступ уже открыт.</p>' +
+      '<div class="nc-pb"><button class="nc-btn gd" data-a="close">К заданиям</button><p style="margin-top:14px;font-size:13px">Чек об оплате придёт на email</p></div></div>';
+    document.body.appendChild(el);
+  }
+  setInterval(function () { var el = document.querySelector('.ncl.lock'); if (!el) return; spin++; var y = el.scrollTop; el.innerHTML = lockHTML(); el.scrollTop = y; }, 1000);
 
   document.addEventListener('click', function (e) {
     var t = e.target;
-    var b = t.closest && t.closest('.ncp button[data-p], .ncl button[data-p]');
+    var b = t.closest && t.closest('.ncp [data-p], .ncl [data-p]');
     if (b) { e.preventDefault(); go(+b.getAttribute('data-p')); return; }
     var tt = t.closest && t.closest('[data-a="tetrad"]');
     if (tt && NC.openTetrad) { e.preventDefault(); var bx = tt.closest('.ncl'); if (bx) bx.remove(); NC.openTetrad(); return; }
@@ -172,8 +211,8 @@
       document.querySelectorAll('.ncl').forEach(function (x) { x.remove(); });
       if (r.paid) {
         st.paid = true; ls('nc_paid', '1'); ls('nc_paying', '');
-        msgSheet('Оплата прошла', 'Спасибо! Все 28 дней челленджа открыты. Если начинали в Телеграме, просто откройте приложение там — доступ уже открыт.');
-      } else msgSheet('Не получилось проверить оплату', 'Если деньги списались, напишите нам через «Помощь» — мы откроем доступ.', 'Понятно');
+        paidSheet();
+      } else msgSheet('Не получилось проверить оплату', 'Если деньги списались, напиши нам через «Помощь», и мы откроем доступ.', 'Понятно');
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       banner();
     });
@@ -196,7 +235,7 @@
     api({ action: 'go', c: m[1] }, function (r) {
       if (r && r.ok && /^https:\/\/buy\.stripe\.com\//.test(r.url)) { ls('nc_paying', JSON.stringify({ id: uid(), price: r.price, t: Date.now() })); location.replace(r.url); return; }
       document.querySelectorAll('.ncl').forEach(function (x) { x.remove(); });
-      msgSheet('Ссылка не сработала', 'Напишите нам через «Помощь», и мы откроем доступ.', 'Понятно');
+      msgSheet('Ссылка не сработала', 'Напиши нам через «Помощь», и мы откроем доступ.', 'Понятно');
     });
   })();
 
