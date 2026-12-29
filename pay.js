@@ -4,7 +4,7 @@
    Цены и ссылки Stripe — в списке PRICES ниже.
    Время старта и оплата хранятся в Google-таблице (тот же скрипт, что статистика). */
 (function () {
-  var PAY_ON = false;
+  var PAY_ON = true;
   var API = 'https://script.google.com/macros/s/AKfycbxSokSGcvx_fwp57zBLsvnJWfDdasLDrNtlls0zueNdM45o8NS9QTSGQaOgW3jFJFlHhg/exec';
   var LINKS = {
     19: 'https://buy.stripe.com/cNi9ATcTZ11ReOwea818c0e',
