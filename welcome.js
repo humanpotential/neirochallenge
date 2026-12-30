@@ -2,13 +2,19 @@
    Стеклянное окно поверх приложения: фото, «Привет!», текст, аудио с кнопкой «Аа» (раскрывает текст аудио)
    и кнопка «Начать день 1».
    Показывается один раз, только тем, кто ещё не прошёл ни одного дня.
-   Пока AUDIO пустой, окно не показывается (для просмотра: добавить к адресу ?hello=1). */
+   Пока SHOW = false, участники окно не видят (для просмотра: добавить к адресу ?hello=1).
+   Кнопка «1×» меняет скорость аудио: 1 → 1,25 → 1,5 → 2 → снова 1. */
 (function () {
   var NC = window.NC = window.NC || {};
-  var AUDIO = '';   // ссылка на аудио Анны
+  var SHOW = false;   // true — показывать окно всем новым участникам
+  var AUDIO = 'https://humanpotential.github.io/neirochallenge/hello.mp3';   // аудио Анны
+  var SPEEDS = [1, 1.25, 1.5, 2];   // скорости аудио
   var PHOTO = 'https://humanpotential.github.io/neirochallenge/anna-hello.jpg';
   var SEEN = 'nc_hello_seen';
-  var TRANSCRIPT = 'Привет! Я Анна Дёма, основатель Института потенциала человека. За 4 недели мы вместе превратим твои желания в план на 2027 год. Каждый день — одно задание и один лист в тетради, примерно 5 минут. Начни с дня 1 прямо сейчас.';
+  var TRANSCRIPT = 'Почти каждый из нас знает, чего хочет. А вот какие действия к этому приведут, сказать уже гораздо труднее. Именно поэтому наши мечты годами висят в списке ожиданий: мозг не видит в них ясной задачи и откладывает их снова и снова. Кто-то читает аффирмации, рисует карты желаний и ждёт, что всё как-нибудь сложится само.<br><br>' +
+    'Но мечты сбываются только тогда, когда мы начинаем иначе думать и действовать. Для этого нужны новые когнитивные навыки и привычки. И когда к ним добавляется чёткий и ясный план, мечта становится реальностью.<br><br>' +
+    'Если ты уже понимаешь, что результат зависит от тебя, мы поможем выстроить этот путь за двадцать восемь дней, опираясь на нейробиологию и твои когнитивные особенности.<br><br>' +
+    'Скачай рабочую тетрадь и построй этот путь самостоятельно или вместе с нашим экспертом, уделяя этому всего 5 минут в день.';
 
   var CSS = '' +
     '.nch{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;' +
@@ -26,13 +32,16 @@
     '.nch .nch-h{font-size:23px;margin-top:12px}' +
     '.nch .nch-t{font-size:14px;line-height:1.2;color:#3d4263;margin-top:10px}' +
     '.nch .nch-b{font-size:14px;line-height:1.2;color:#232847;margin-top:10px;font-weight:600}' +
-    '.nch .nch-pl{display:flex;align-items:center;gap:12px;margin-top:14px;background:#ffffffb0;border:1px solid #e6e7ee;box-shadow:0 6px 18px -12px #23284755;border-radius:10px;padding:12px}' +
+    '.nch .nch-pl{display:flex;align-items:center;gap:8px;margin-top:14px;background:#ffffffb0;border:1px solid #e6e7ee;box-shadow:0 6px 18px -12px #23284755;border-radius:10px;padding:12px}' +
     '.nch .nch-pb{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#c9a63a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -6px #c9a63a}' +
-    '.nch .nch-wv{flex:1;display:flex;align-items:center;gap:3px;height:32px;cursor:pointer}' +
+    '.nch .nch-wv{flex:1;display:flex;align-items:center;gap:2px;height:32px;min-width:0;cursor:pointer}' +
     '.nch .nch-wv i{flex:1;max-width:3px;border-radius:2px;background:#c4c6d0}' +
     '.nch .nch-wv i.p{background:#c9a63a}' +
     '.nch .nch-tm{flex:none;font-size:12px;color:#5b6080;min-width:30px}' +
     '.nch .nch-aa{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid #d6d7de;background:#eeeef1;color:#232847;font:600 13px Manrope,Arial;cursor:pointer}' +
+    '.nch .nch-sp{flex:none;display:flex;align-items:center;justify-content:center;min-width:44px;height:36px;border-radius:18px;border:1px solid #d6d7de;background:#eeeef1;color:#232847;font:600 12px Manrope,Arial;cursor:pointer}' +
+    '.nch .nch-sp.on{background:#232847;border-color:#232847;color:#fff}' +
+    '@media(max-width:380px){.nch .nch-wv i:nth-child(even){display:none}}' +
     '.nch .nch-aa.on{background:#232847;border-color:#232847;color:#fff}' +
     '.nch .nch-tx{display:none;text-align:left;font-size:13px;line-height:1.2;color:#3d4263;margin-top:10px;background:#ffffffb0;border:1px solid #e6e7ee;border-radius:10px;padding:14px}' +
     '.nch .nch-tx.on{display:block}' +
@@ -70,7 +79,7 @@
       '<div class="nch-b">А для исполнения любой мечты = цели<br>нужно всего 4 шага:</div>' +
       '<div class="nch-pl"><button class="nch-pb" aria-label="Слушать">' + PLAY + '</button>' +
         '<div class="nch-wv">' + BARS.map(function (h) { return '<i style="height:' + h + 'px"></i>'; }).join('') + '</div>' +
-        '<div class="nch-tm">0:00</div><button class="nch-aa" aria-label="Текст аудио">Аа</button></div>' +
+        '<div class="nch-tm">0:00</div><button class="nch-sp" aria-label="Скорость аудио">1×</button><button class="nch-aa" aria-label="Текст аудио">Аа</button></div>' +
       '<div class="nch-tx">' + TRANSCRIPT + '</div>' +
       '<button class="nch-go">Начать день 1</button></div>';
     document.body.appendChild(w);
@@ -94,6 +103,13 @@
     w.querySelector('.nch-wv').onclick = function (e) {
       if (!au.duration) return; var r = this.getBoundingClientRect(); au.currentTime = au.duration * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     };
+    var sp = w.querySelector('.nch-sp'), si = 0;
+    sp.onclick = function () {
+      si = (si + 1) % SPEEDS.length;
+      au.defaultPlaybackRate = au.playbackRate = SPEEDS[si];
+      sp.textContent = String(SPEEDS[si]).replace('.', ',') + '×';
+      sp.classList.toggle('on', SPEEDS[si] !== 1);
+    };
     var aa = w.querySelector('.nch-aa'), tx = w.querySelector('.nch-tx');
     aa.onclick = function () { aa.classList.toggle('on'); tx.classList.toggle('on'); };
 
@@ -104,7 +120,7 @@
 
   function boot() {
     var force = /[?&]hello=1/.test(location.search);
-    if (force || (AUDIO && !seen() && !started())) setTimeout(NC.openWelcome, 400);
+    if (force || (SHOW && AUDIO && !seen() && !started())) setTimeout(NC.openWelcome, 400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
