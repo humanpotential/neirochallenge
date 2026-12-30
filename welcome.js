@@ -115,7 +115,7 @@
     var aa = w.querySelector('.nch-aa'), tx = w.querySelector('.nch-tx');
     aa.onclick = function () { aa.classList.toggle('on'); tx.classList.toggle('on'); };
 
-    function close(go) { au.pause(); mark(); w.classList.remove('on'); window.removeEventListener('resize', fit); setTimeout(function () { w.remove(); if (go) openDay1(); }, 250); }
+    function close(go) { au.pause(); mark(); w.classList.remove('on'); window.removeEventListener('resize', fit); setTimeout(function () { w.remove(); if (go) openDay1(); NC.helloWait = false; }, 250); }
     w.querySelector('.nch-x').onclick = function () { close(false); };
     w.querySelector('.nch-go').onclick = function () { close(true); };
   };
@@ -124,7 +124,10 @@
     var force = /[?&]hello=1/.test(location.search);
     var busy = /[?&](remind|session_id|pay|nc)=/.test(location.search + '&' + location.hash.slice(1));   // пришёл по служебной ссылке (оплата, календарь, перенос) — не мешаем
     if (force) setTimeout(NC.openWelcome, 400);
-    else if (SHOW && AUDIO && !busy && !seen() && !started()) setTimeout(function () { if (!document.querySelector('.ncl')) NC.openWelcome(); }, 400);
+    else if (SHOW && AUDIO && !busy && !seen() && !started()) {
+      NC.helloWait = true;   // окно оплаты ждёт, пока приветствие не закроют
+      setTimeout(function () { if (!document.querySelector('.ncl')) NC.openWelcome(); else NC.helloWait = false; }, 400);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

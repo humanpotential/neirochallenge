@@ -84,12 +84,16 @@
     var c = document.createElement('style'); c.id = 'ncpay-css';
     c.textContent =
       '.ncp,.ncl{font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
-      '.ncp{margin:0 0 14px;padding:18px;border-radius:10px;color:#fff;background:linear-gradient(160deg,#4a5275,#232a47);box-shadow:0 14px 30px -14px #14162899}' +
-      '.ncp.sea{background:linear-gradient(160deg,#4f7177,#22363d)}' +
-      '.ncp .nc-hd{display:flex;justify-content:space-between;align-items:flex-start}.ncp .nc-tt{font-size:22px;font-weight:600;line-height:1.15}' +
-      '.nc-pct{font-weight:700;background:#c7a739;color:#1d2340;padding:3px 9px;border-radius:6px;font-size:22px;line-height:1.2}' +
-      '.ncp .nc-pr{display:flex;align-items:baseline;margin:12px 0 2px}.ncp .nc-pr b{font-size:40px;font-weight:600}.ncp .nc-pr s,.ncl .nc-pr s{color:#c9cbe0;margin-left:10px}.ncp .nc-pr s{font-size:18px}' +
-      '.ncp .nc-ph{font-size:18px;font-weight:600;line-height:1.3;margin:6px 0 4px}' +
+      '.ncb{all:unset;box-sizing:border-box;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 16px;cursor:pointer;background:#f0561d;color:#fff;font:500 14px Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}' +
+      '.ncb b{font-weight:700}.ncb i{font-style:normal;font-weight:600;background:#fff;color:#f0561d;border-radius:6px;padding:5px 12px}' +
+      '.nc-card{position:relative;box-sizing:border-box;padding:18px;border-radius:10px;border:2px solid #f0561d;background:#fff;color:#232847;text-align:left;box-shadow:0 16px 30px -18px #f0561d80}' +
+      '.nc-card .nc-hd{display:flex;justify-content:space-between;align-items:center}' +
+      '.nc-card .nc-tag{background:#f0561d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;padding:6px 10px;border-radius:6px}' +
+      '.nc-pct{font-weight:700;background:#c7a739;color:#1d2340;padding:3px 9px;border-radius:6px;font-size:16px;line-height:1.3}' +
+      '.nc-card .nc-tt{font-size:20px;font-weight:600;line-height:1.2;margin-top:14px}' +
+      '.nc-card .nc-price{display:flex;align-items:baseline;margin-top:8px}.nc-card .nc-price b{font-size:44px;font-weight:700;line-height:1.1}.nc-card .nc-price s{font-size:20px;color:#8a8b91;margin-left:10px}' +
+      '.nc-card .nc-ph{font-size:14px;line-height:1.35;color:#5b6080;margin-top:4px}' +
+      '.nc-card .nc-ct>span{color:#5b6080}.nc-card .nc-ct i{background:#efefed}.nc-card .nc-ct i b{color:#232847}.nc-card .nc-ct i small{color:#5b6080}' +
       '.nc-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0;border-radius:10px;margin-top:14px;cursor:pointer;font:600 16px Manrope,Arial,sans-serif;background:#f0561d;color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 12px 26px -10px #f0561dcc}' +
       '.nc-btn.gd{background:#c7a739;color:#1d2340;box-shadow:none}' +
       '.nc-ct{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}.nc-ct>span{font-size:12px;color:#c9cbe0}' +
@@ -109,6 +113,10 @@
       '.ncl .nc-pr{font-size:52px;font-weight:600;letter-spacing:-.02em;line-height:1;margin-top:14px}.ncl .nc-pr s{font-size:20px;font-weight:400}' +
       '.ncl .nc-lk{display:block;margin-top:16px;color:#d6d8e6;font-size:13px;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}' +
       '.ncl .nc-stripes{display:flex;justify-content:center;gap:6px;margin:60px 0 28px}.ncl .nc-stripes i{width:14px;height:44px;border-radius:2px}' +
+      '.ncl.ncq{display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:#1a1e36b3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+      '.ncq .nc-w{position:relative;width:100%;max-width:360px;margin:auto}' +
+      '.ncq .nc-w .nc-x{position:absolute;right:0;top:-52px}' +
+      '.ncq .nc-no{display:block;width:100%;margin-top:14px;padding:12px;background:none;border:0;color:#fff;font:500 15px Manrope,Arial,sans-serif;cursor:pointer}' +
       '.ncl .nc-cap{font-size:11px;letter-spacing:.16em;color:#d9dbe8}';
     document.head.appendChild(c);
   }
@@ -117,34 +125,48 @@
     return '<div class="nc-ct"><span>Действует ещё</span>' + v.map(function (n, k) { return '<i><b>' + (n < 10 ? '0' : '') + n + '</b><small>' + l[k] + '</small></i>'; }).join('') + '</div>';
   }
 
-  /* ---------- плашка на главной: суперцена и выгодная цена ---------- */
+  /* ---------- карточка оплаты: одна и та же на главной и на закрытом экране ---------- */
+  function card(g) {
+    var offer = g.price < FULL;
+    return '<div class="nc-card"><div class="nc-hd"><span class="nc-tag">ОПЛАТА</span>' + (offer ? '<span class="nc-pct">−' + pct(g.price) + '%</span>' : '') + '</div>' +
+      '<div class="nc-tt">Доступ ко всем 28 дням</div>' +
+      '<div class="nc-price"><b>' + g.price + ' €</b>' + (offer ? '<s>39 €</s>' : '') + '</div>' +
+      '<div class="nc-ph">Один платёж, доступ навсегда</div>' +
+      '<button class="nc-btn" data-p="' + g.price + '">Оплатить ' + g.price + ' €</button>' + (offer ? counter(g.ends - now()) : '') + '</div>';
+  }
+
+  /* ---------- окно оплаты поверх приложения ----------
+     Само открывается на главной один раз на каждую цену. После закрытия сверху остаётся
+     тонкая полоса с ценой: нажатие снова открывает окно. Среди заданий оплаты нет. */
+  function winHTML(g) {
+    return '<div class="nc-w" role="dialog" aria-label="Оплата"><button class="nc-x" data-a="close" aria-label="Закрыть">✕</button>' + card(g) + '<button class="nc-no" data-a="close">' + (g.open ? 'Продолжить бесплатно' : 'Не сейчас') + '</button></div>';
+  }
+  function openWin() {
+    if (document.querySelector('.ncq')) return;
+    css(); var g = stage(), el = document.createElement('div'); el.className = 'ncl ncq'; el.innerHTML = winHTML(g); document.body.appendChild(el);
+  }
+  function stageKey(g) { return g.price + '_' + Math.round((g.ends || 0) / H); }
   function banner() {
-    var home = document.querySelector('#app .tday'); var old = document.querySelector('.ncp');
-    if (!PAY_ON || !st.ready || st.paid || !home) { if (old) old.remove(); return; }
-    var g = stage(), offer = g.price < FULL, sup = g.price === 19, html;
-    if (offer) html = '<div class="nc-hd"><span class="nc-tt">' + (sup ? 'Суперцена' : 'Выгодная цена') + '</span><span class="nc-pct">−' + pct(g.price) + '%</span></div>' +
-      '<div class="nc-pr"><b>' + g.price + ' €</b><s>39 €</s></div>' +
-      '<div class="nc-ph">' + (sup ? 'Суперцена для самых решительных' : 'Оплати сегодня — доступ навсегда') + '</div>' +
-      '<button class="nc-btn" data-p="' + g.price + '">' + (sup ? 'Суперцена' : 'Выгодная цена') + '</button>' + counter(g.ends - now());
-    else html = '<div class="nc-hd"><span class="nc-tt">Все 28 дней</span></div><div class="nc-pr"><b>39 €</b></div>' +
-      '<div class="nc-ph">Оплати сегодня — доступ навсегда</div><button class="nc-btn" data-p="39">Открыть все 28 дней</button>';
-    if (!old) { old = document.createElement('div'); home.parentNode.insertBefore(old, home); }
-    old.className = 'ncp' + (offer && !sup ? ' sea' : '');
-    if (old.innerHTML !== html) old.innerHTML = html;
+    var home = document.querySelector('#app .tday'), bar = document.querySelector('.ncb'), win = document.querySelector('.ncq');
+    if (!PAY_ON || !st.ready || st.paid) { if (bar) bar.remove(); if (win) win.remove(); return; }
+    var g = stage();
+    if (win) { var wh = winHTML(g); if (win.innerHTML !== wh) win.innerHTML = wh; }
+    if (!home) { if (bar) bar.remove(); return; }
+    var html = '<span>' + (g.price < FULL ? 'Цена <b>' + g.price + ' €</b> ещё ' + left(g.ends - now()) : 'Все 28 дней <b>' + g.price + ' €</b>') + '</span><i>Оплатить</i>';
+    if (!bar) { bar = document.createElement('button'); bar.className = 'ncb'; bar.onclick = openWin; var app = document.getElementById('app'); app.insertBefore(bar, app.firstChild); }
+    if (bar.innerHTML !== html) bar.innerHTML = html;
+    if (!win && !NC.helloWait && ls('nc_payshown') !== stageKey(g) && !document.querySelector('.nch,.ncl,.nct,.modal')) { ls('nc_payshown', stageKey(g)); openWin(); }
   }
 
   /* ---------- экран, когда задания закрыты ---------- */
   var spin = 0;
   function lockHTML() {
-    var g = stage(), offer = g.price < FULL;
+    var g = stage();
     return '<div class="nc-in"><button class="nc-x" data-a="close" aria-label="Закрыть">✕</button>' +
       '<h3>Чтобы желание сбылось,<br>нужно понять:</h3><div class="nc-cards">' +
       WEEKS.map(function (w, i) { return '<div class="nc-cd' + (i === Math.floor(spin / 2) % 4 ? ' on' : '') + '"><span style="background:' + w[0] + '">0' + (i + 1) + '</span><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('') +
       '</div><div class="nc-ex">Пройди этот путь вместе с экспертом, опираясь<br>на нейробиологию и когнитивную психологию</div><div class="nc-pb">' +
-      (offer ? '<div class="nc-tg">Выгодная цена<span class="nc-pct">−' + pct(g.price) + '%</span></div>' : '') +
-      '<div class="nc-pr">' + g.price + ' €' + (offer ? '<s>39 €</s>' : '') + '</div>' +
-      '<button class="nc-btn" data-p="' + g.price + '" style="margin-top:20px">Открыть все 28 дней</button>' +
-      (offer ? counter(g.ends - now()) : '') +
+      card(g) +
       '<button class="nc-lk" data-a="help">Оплата уже была, а доступ закрыт? Напиши нам</button></div></div>';
   }
   function lockSheet() {
@@ -169,7 +191,7 @@
 
   document.addEventListener('click', function (e) {
     var t = e.target;
-    var b = t.closest && t.closest('.ncp [data-p], .ncl [data-p]');
+    var b = t.closest && t.closest('.ncl [data-p]');
     if (b) { e.preventDefault(); go(+b.getAttribute('data-p')); return; }
     var tt = t.closest && t.closest('[data-a="tetrad"]');
     if (tt && NC.openTetrad) { e.preventDefault(); var bx = tt.closest('.ncl'); if (bx) bx.remove(); NC.openTetrad(); return; }

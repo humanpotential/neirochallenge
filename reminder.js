@@ -173,7 +173,7 @@
       c.onclick = function () { sheet(false); };
       // само предлагает включить: первый раз и ещё 2 раза, не чаще раза в день
       var a = shown();
-      if (left() < 28 && a.n < REPEAT && a.d !== today()) setTimeout(function () { var b = shown(); if (b.d !== today() && D.querySelector('.rmd') && !D.querySelector('.modal') && !D.querySelector('.nch') && st() === '') { markShown(); sheet(false); } }, 1500);
+      if (left() < 28 && a.n < REPEAT && a.d !== today()) setTimeout(function () { var b = shown(); if (b.d !== today() && D.querySelector('.rmd') && !D.querySelector('.modal') && !D.querySelector('.nch,.ncl') && st() === '') { markShown(); sheet(false); } }, 1500);
     }
     day.parentNode.insertBefore(c, day.nextSibling);
   }
