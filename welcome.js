@@ -28,11 +28,12 @@
       'border:1px solid #ffffffcc;box-shadow:0 30px 60px -24px #23284755,inset 0 1px 0 #fff}' +
     '.nch .nch-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid #fff;background:#ffffffb0;color:#232847;font:20px/1 Manrope,Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
     '.nch .nch-k{font-size:11px;letter-spacing:.22em;color:#5b6080;margin-top:6px}' +
-    '.nch .nch-ph{width:84px;height:84px;border-radius:50%;margin:14px auto 0;border:2px solid #c9a63a;background:#ccc center/cover no-repeat;box-shadow:0 8px 20px -8px #23284770}' +
-    '.nch .nch-h{font-size:23px;margin-top:12px}' +
-    '.nch .nch-n{font-size:12px;line-height:1.3;color:#5b6080;margin-top:6px;text-wrap:balance}' +
-    '.nch .nch-n b{display:block;font-size:14px;font-weight:600;color:#232847}' +
-    '.nch .nch-t{text-wrap:balance;font-size:14px;line-height:1.2;color:#3d4263;margin-top:16px}' +
+    '.nch .nch-ph{width:84px;height:84px;border-radius:50%;flex:none;border:2px solid #c9a63a;background:#ccc center/cover no-repeat;box-shadow:0 8px 20px -8px #23284770}' +
+    '.nch .nch-h{font-size:23px;margin-top:18px}' +
+    '.nch .nch-who{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}' +
+    '.nch .nch-n{text-align:left;font-size:11px;line-height:1.35;color:#5b6080;border-left:1px solid #c9a63a;padding-left:12px}' +
+    '.nch .nch-n b{display:block;font-size:13px;font-weight:600;color:#232847;margin-bottom:3px}' +
+    '.nch .nch-t{text-wrap:balance;font-size:14px;line-height:1.2;color:#3d4263;margin-top:8px}' +
     '.nch .nch-pl{display:flex;align-items:center;gap:8px;margin-top:14px;background:#ffffffb0;border:1px solid #e6e7ee;box-shadow:0 6px 18px -12px #23284755;border-radius:10px;padding:12px}' +
     '.nch .nch-pb{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#c9a63a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -6px #c9a63a}' +
     '.nch .nch-wv{flex:1;display:flex;align-items:center;gap:2px;height:32px;min-width:0;cursor:pointer}' +
@@ -74,9 +75,9 @@
     w.innerHTML = '<div class="nch-c" role="dialog" aria-label="Приветствие">' +
       '<button class="nch-x" aria-label="Закрыть">×</button>' +
       '<div class="nch-k">НЕЙРОЧЕЛЛЕНДЖ ЦЕЛЕЙ</div>' +
-      '<div class="nch-ph" style="background-image:url(' + PHOTO + ')"></div>' +
+      '<div class="nch-who"><div class="nch-ph" style="background-image:url(' + PHOTO + ')"></div>' +
+        '<div class="nch-n"><b>Анна Дёма</b>Основатель Института<br>Потенциала человека</div></div>' +
       '<div class="nch-h">Привет!</div>' +
-      '<div class="nch-n"><b>Анна Дёма</b>Основатель Института Потенциала человека</div>' +
       '<div class="nch-t">У большинства людей мечты существуют в виде склада желаний, до которых годами не доходят руки, а для их исполнения нужно всего:</div>' +
       '<div class="nch-pl"><button class="nch-pb" aria-label="Слушать">' + PLAY + '</button>' +
         '<div class="nch-wv">' + BARS.map(function (h) { return '<i style="height:' + h + 'px"></i>'; }).join('') + '</div>' +
