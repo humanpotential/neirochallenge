@@ -77,7 +77,7 @@
       '<div class="nch-k">НЕЙРОЧЕЛЛЕНДЖ ЦЕЛЕЙ</div>' +
       '<div class="nch-ph" style="background-image:url(' + PHOTO + ')"></div>' +
       '<div class="nch-h">Привет!</div>' +
-      '<div class="nch-n"><b>Анна Дёма</b>основательница Института потенциала человека</div>' +
+      '<div class="nch-n"><b>Анна Дёма</b>Основатель Института Потенциала человека</div>' +
       '<div class="nch-t">У большинства людей мечты существуют в виде склада желаний, до которых годами не доходят руки,</div>' +
       '<div class="nch-b">а для их исполнения нужно всего:</div>' +
       '<div class="nch-pl"><button class="nch-pb" aria-label="Слушать">' + PLAY + '</button>' +
