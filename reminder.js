@@ -27,7 +27,7 @@
     close:    'Закрыть'
   };
   var TIMES = ['08:00', '12:00', '19:00', '21:00'];
-  var REPEAT = 3;   // сколько раз само предложить включить напоминание (первый раз и ещё 2), не чаще раза в день
+  var REPEAT = 3;   // сколько раз само предложить включить напоминание (первый раз и ещё 2), не чаще раза в день; само появляется только после первого выполненного дня
 
   /* ===== дальше ничего менять не нужно ===== */
   var D = document, KEY = 'nc_remind', PAGE = location.origin + location.pathname;
@@ -173,7 +173,7 @@
       c.onclick = function () { sheet(false); };
       // само предлагает включить: первый раз и ещё 2 раза, не чаще раза в день
       var a = shown();
-      if (a.n < REPEAT && a.d !== today()) setTimeout(function () { var b = shown(); if (b.d !== today() && D.querySelector('.rmd') && !D.querySelector('.modal') && st() === '') { markShown(); sheet(false); } }, 1500);
+      if (left() < 28 && a.n < REPEAT && a.d !== today()) setTimeout(function () { var b = shown(); if (b.d !== today() && D.querySelector('.rmd') && !D.querySelector('.modal') && !D.querySelector('.nch') && st() === '') { markShown(); sheet(false); } }, 1500);
     }
     day.parentNode.insertBefore(c, day.nextSibling);
   }

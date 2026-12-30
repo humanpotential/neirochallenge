@@ -2,11 +2,11 @@
    Стеклянное окно поверх приложения: фото, «Привет!», текст, аудио с кнопкой «Аа» (раскрывает текст аудио)
    и кнопка «Начать день 1».
    Показывается один раз, только тем, кто ещё не прошёл ни одного дня.
-   Пока SHOW = false, участники окно не видят (для просмотра: добавить к адресу ?hello=1).
+   SHOW = true — окно включено, false — участники его не видят (для просмотра: добавить к адресу ?hello=1).
    Кнопка «1×» меняет скорость аудио: 1 → 1,25 → 1,5 → 2 → снова 1. */
 (function () {
   var NC = window.NC = window.NC || {};
-  var SHOW = false;   // true — показывать окно всем новым участникам
+  var SHOW = true;    // true — показывать окно всем новым участникам
   var AUDIO = 'https://humanpotential.github.io/neirochallenge/hello.mp3';   // аудио Анны
   var SPEEDS = [1, 1.25, 1.5, 2];   // скорости аудио
   var PHOTO = 'https://humanpotential.github.io/neirochallenge/anna-hello.jpg';
@@ -122,7 +122,9 @@
 
   function boot() {
     var force = /[?&]hello=1/.test(location.search);
-    if (force || (SHOW && AUDIO && !seen() && !started())) setTimeout(NC.openWelcome, 400);
+    var busy = /[?&](remind|session_id|pay|nc)=/.test(location.search + '&' + location.hash.slice(1));   // пришёл по служебной ссылке (оплата, календарь, перенос) — не мешаем
+    if (force) setTimeout(NC.openWelcome, 400);
+    else if (SHOW && AUDIO && !busy && !seen() && !started()) setTimeout(function () { if (!document.querySelector('.ncl')) NC.openWelcome(); }, 400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
