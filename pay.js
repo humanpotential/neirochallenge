@@ -84,8 +84,8 @@
     var c = document.createElement('style'); c.id = 'ncpay-css';
     c.textContent =
       '.ncp,.ncl{font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
-      '.ncb{all:unset;box-sizing:border-box;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 16px;cursor:pointer;background:#f0561d;color:#fff;font:500 14px Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}' +
-      '.ncb b{font-weight:700}.ncb i{font-style:normal;font-weight:600;background:#fff;color:#f0561d;border-radius:6px;padding:5px 12px}' +
+      '.ncpb{all:unset;box-sizing:border-box;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 16px;cursor:pointer;background:#f0561d;color:#fff;font:500 14px Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}' +
+      '.ncpb b{font-weight:700}.ncpb i{font-style:normal;font-weight:600;background:#fff;color:#f0561d;border-radius:6px;padding:5px 12px}' +
       '.nc-card{position:relative;box-sizing:border-box;padding:18px;border-radius:10px;border:2px solid #f0561d;background:#fff;color:#232847;text-align:left;box-shadow:0 16px 30px -18px #f0561d80}' +
       '.nc-card .nc-hd{display:flex;justify-content:space-between;align-items:center}' +
       '.nc-card .nc-tag{background:#f0561d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;padding:6px 10px;border-radius:6px}' +
@@ -147,13 +147,13 @@
   }
   function stageKey(g) { return g.price + '_' + Math.round((g.ends || 0) / H); }
   function banner() {
-    var home = document.querySelector('#app .tday'), bar = document.querySelector('.ncb'), win = document.querySelector('.ncq');
+    var home = document.querySelector('#app .tday'), bar = document.querySelector('.ncpb'), win = document.querySelector('.ncq');
     if (!PAY_ON || !st.ready || st.paid) { if (bar) bar.remove(); if (win) win.remove(); return; }
     var g = stage();
-    if (win) { var wh = winHTML(g); if (win.innerHTML !== wh) win.innerHTML = wh; }
+    if (win) { var wh = winHTML(g); if (win.innerHTML !== wh) { var tmp = document.createElement('div'); tmp.innerHTML = wh; var c1 = win.querySelector('.nc-ct'), c2 = tmp.querySelector('.nc-ct'), b1 = win.querySelector('.nc-btn'), b2 = tmp.querySelector('.nc-btn'); if (c1 && c2 && b1 && b2 && b1.outerHTML === b2.outerHTML) c1.outerHTML = c2.outerHTML; else win.innerHTML = wh; } }
     if (!home) { if (bar) bar.remove(); return; }
     var html = '<span>' + (g.price < FULL ? 'Цена <b>' + g.price + ' €</b> ещё ' + left(g.ends - now()) : 'Все 28 дней <b>' + g.price + ' €</b>') + '</span><i>Оплатить</i>';
-    if (!bar) { bar = document.createElement('button'); bar.className = 'ncb'; bar.onclick = openWin; var app = document.getElementById('app'); app.insertBefore(bar, app.firstChild); }
+    if (!bar) { bar = document.createElement('button'); bar.className = 'ncpb'; bar.onclick = openWin; var app = document.getElementById('app'); app.insertBefore(bar, app.firstChild); }
     if (bar.innerHTML !== html) bar.innerHTML = html;
     if (!win && !NC.helloWait && ls('nc_payshown') !== stageKey(g) && !document.querySelector('.nch,.ncl,.nct,.modal')) { ls('nc_payshown', stageKey(g)); openWin(); }
   }
