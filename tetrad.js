@@ -4,7 +4,7 @@
    NC.dev(cb) — IP и отпечаток устройства: нужны, чтобы пробные сутки и скидка не начинались заново. */
 (function () {
   var NC = window.NC = window.NC || {};
-  var TG_BOT = 'https://t.me/moi2027bot?start=6b3416b8059183f9b800946d';
+  var TG_BOT = 'https://t.me/moithelibot?start=6b3555553fe3cec40402dcfc';
   var COVER = 'https://humanpotential.github.io/neirochallenge/tetrad-cover.jpg';
   var PRIVACY = (NC.CONFIG && NC.CONFIG.PRIVACY_URL) || 'https://humanpotential.pro/privacy';
 
